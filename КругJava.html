@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Окружность по Брезенхему (JavaScript)</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            border: 1px solid #000;
+            background: white; 
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Окружность по алгоритму Брезенхема</h1>
+    <canvas id="canvas" width="500" height="500"></canvas>
+</div>
+
+<script>
+function setPixel(ctx, x, y) {
+    ctx.fillRect(x, y, 1, 1); // 1x1 пиксель
+}
+
+/**
+ * Алгоритм Брезенхема для окружности
+ * @param {CanvasRenderingContext2D} ctx - контекст рисования
+ * @param {number} xc - центр X
+ * @param {number} yc - центр Y
+ * @param {number} r - радиус
+ */
+function drawCircle(ctx, xc, yc, r) {
+    let x = 0;
+    let y = r;
+    let d = 3 - 2 * r; // начальное значение ошибки
+
+
+    function plotSymmetricPoints(x, y) {
+        setPixel(ctx, xc + x, yc + y);
+        setPixel(ctx, xc - x, yc + y);
+        setPixel(ctx, xc + x, yc - y);
+        setPixel(ctx, xc - x, yc - y);
+        setPixel(ctx, xc + y, yc + x);
+        setPixel(ctx, xc - y, yc + x);
+        setPixel(ctx, xc + y, yc - x);
+        setPixel(ctx, xc - y, yc - x);
+    }
+
+    // Начальная точка
+    plotSymmetricPoints(x, y);
+
+    while (x < y) {
+        x++;
+        if (d < 0) {
+            d = d + 4 * x + 6; // двигаемся горизонтально
+        } else {
+            y--;
+            d = d + 4 * (x - y) + 10; // двигаемся диагонально
+        }
+        plotSymmetricPoints(x, y);
+    }
+}
+
+// === Запуск ===
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+// Устанавливаем цвет линии
+ctx.fillStyle = 'black';
+
+// Рисуем окружность: центр (250, 250), радиус 100
+drawCircle(ctx, 250, 250, 100);
+</script>
+
+</body>
+</html>

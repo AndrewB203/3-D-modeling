@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Прямая по Брезенхему</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+        canvas {
+            border: 1px solid #000;
+            background: white; /* Чистый белый фон */
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas" width="500" height="300"></canvas>
+
+<script>
+    // Получаем контекст рисования
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Устанавливаем цвет линии
+    ctx.fillStyle = 'black'; // Чёрная линия
+
+    // Вызываем алгоритм Брезенхема
+    drawLine(ctx, 50, 50, 400, 200);
+
+    // === Копируй сюда функции drawLine и setPixel ===
+    function drawLine(ctx, x1, y1, x2, y2) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+
+        const signX = dx > 0 ? 1 : dx < 0 ? -1 : 0;
+        const signY = dy > 0 ? 1 : dy < 0 ? -1 : 0;
+
+        let dxAbs = Math.abs(dx);
+        let dyAbs = Math.abs(dy);
+
+        let pdx, pdy, es, el;
+
+        if (dxAbs > dyAbs) {
+            pdx = signX;
+            pdy = 0;
+            es = dyAbs;
+            el = dxAbs;
+        } else {
+            pdx = 0;
+            pdy = signY;
+            es = dxAbs;
+            el = dyAbs;
+        }
+
+        let x = x1;
+        let y = y1;
+        let error = el / 2;
+
+        setPixel(ctx, x, y);
+
+        for (let t = 0; t < el; t++) {
+            error -= es;
+            if (error < 0) {
+                error += el;
+                x += signX;
+                y += signY;
+            } else {
+                x += pdx;
+                y += pdy;
+            }
+            setPixel(ctx, x, y);
+        }
+    }
+
+    function setPixel(ctx, x, y) {
+        ctx.fillRect(x, y, 1, 1);
+    }
+</script>
+
+</body>
+</html>
